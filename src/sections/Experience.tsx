@@ -1,7 +1,7 @@
 // src/sections/Experience.tsx
 import { motion } from 'framer-motion';
 import { containerStagger } from '../utils/scrollVariants';
-import { Users, Award, Trophy } from 'lucide-react';
+import { Users, Award, Trophy, BookOpen } from 'lucide-react';
 
 const Experience = () => {
   return (
@@ -188,6 +188,32 @@ const Experience = () => {
                 <li>Final Round – Selected for BMS Campus</li>
               </ul>
               <p className="text-[#C4B5FD] text-sm font-medium">FINAL ROUND</p>
+            </div>
+          </motion.div>
+
+          {/* Card 7 – Research Conference Achievement */}
+          <motion.div
+            className="flex items-start bg-gray-900/60 border-l-4 border-violet-500 rounded-xl p-4 sm:p-5 shadow-md transition-all duration-300 group"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            whileHover={{ y: -4, boxShadow: '0 0 12px rgba(140, 93, 255,0.6)' }}
+            transition={{ duration: 0.4 }}
+          >
+            <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#C4B5FD]/10 flex items-center justify-center mr-3 sm:mr-4 mt-1">
+              <BookOpen size={20} className="text-[#C4B5FD]" />
+            </div>
+            <div className="min-w-0">
+              <h4 className="text-lg sm:text-xl font-bold text-white mb-2">NCDTE-26</h4>
+              <p className="text-sm sm:text-base text-[#D1D5DB] mb-2">
+                <span className="font-medium">Paper:</span> GridMind: Selective Residential Fault Isolation and Single-Point Load Disaggregation
+              </p>
+              <p className="text-xs sm:text-sm text-[#D1D5DB]/80 mb-2">
+                RV Institute of Technology and Management, Bengaluru • December 4, 2026
+              </p>
+              <p className="text-[#C4B5FD] text-sm font-medium">
+                Presented | Journal Publication Forthcoming
+              </p>
             </div>
           </motion.div>
         </div>
