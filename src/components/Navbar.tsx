@@ -93,16 +93,16 @@ const Navbar: React.FC = () => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="lg:hidden bg-white/10 backdrop-blur-md border-t border-white/20"
+            className="lg:hidden overflow-hidden max-h-[calc(100vh-4rem)] overflow-y-auto bg-white/10 backdrop-blur-md border-t border-white/20"
           >
-            <ul className="flex flex-col space-y-4 p-4">
+            <ul className="flex flex-col space-y-1 p-4">
               {navLinks.map((link) => {
                 const Icon = link.icon;
                 const isActive = activeId === link.id;
                 return (
                   <li key={link.id}>
                     <motion.button
-                      className={`flex items-center space-x-2 w-full text-left text-foreground transition hover:text-accent-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-violet ${isActive ? 'text-accent-violet' : ''}`}
+                      className={`flex items-center space-x-2 w-full py-2.5 min-h-[44px] text-left text-foreground transition hover:text-accent-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-violet ${isActive ? 'text-accent-violet' : ''}`}
                       onClick={() => scrollTo(link.id)}
                       whileHover={reduced ? undefined : { y: -2, scale: 1.02 }}
                       whileTap={reduced ? undefined : { scale: 0.95 }}

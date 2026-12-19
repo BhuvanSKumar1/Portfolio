@@ -38,31 +38,31 @@ const Footer = () => {
           </div>
 
           {/* Center column: quick navigation */}
-          <nav className="flex flex-col md:items-center gap-2 text-sm text-white/70">
-            <a href="#home" className="py-2 min-h-[44px] flex items-center hover:text-accent-violet transition-colors">Home</a>
-            <a href="#about" className="py-2 min-h-[44px] flex items-center hover:text-accent-violet transition-colors">About</a>
-            <a href="#skills" className="py-2 min-h-[44px] flex items-center hover:text-accent-violet transition-colors">Skills</a>
-            <a href="#projects" className="py-2 min-h-[44px] flex items-center hover:text-accent-violet transition-colors">Projects</a>
-            <a href="#experience" className="hover:text-accent-violet transition-colors">Experience</a>
-            <a href="#contact" className="hover:text-accent-violet transition-colors">Contact</a>
+          <nav className="flex flex-col items-center gap-1 sm:gap-2 text-sm text-white/70">
+            <a href="#home" className="py-2 min-h-[44px] flex items-center justify-center hover:text-accent-violet transition-colors">Home</a>
+            <a href="#about" className="py-2 min-h-[44px] flex items-center justify-center hover:text-accent-violet transition-colors">About</a>
+            <a href="#skills" className="py-2 min-h-[44px] flex items-center justify-center hover:text-accent-violet transition-colors">Skills</a>
+            <a href="#projects" className="py-2 min-h-[44px] flex items-center justify-center hover:text-accent-violet transition-colors">Projects</a>
+            <a href="#experience" className="py-2 min-h-[44px] flex items-center justify-center hover:text-accent-violet transition-colors">Experience</a>
+            <a href="#contact" className="py-2 min-h-[44px] flex items-center justify-center hover:text-accent-violet transition-colors">Contact</a>
           </nav>
 
           {/* Right column: Connect With Me */}
           <div className="flex flex-col items-center md:items-end">
             <p className="font-semibold text-white mb-2">Connect With Me</p>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap justify-center md:justify-end gap-3 sm:gap-4">
               <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-                className="p-4 rounded-full bg-accent-violet/20 border border-white/20 hover:bg-accent-violet hover:text-white transition-colors flex items-center min-w-[44px] min-h-[44px]">
+                className="px-3.5 py-2.5 sm:p-4 rounded-full bg-accent-violet/20 border border-white/20 hover:bg-accent-violet hover:text-white transition-colors flex items-center min-w-[44px] min-h-[44px]">
                 <GithubIcon size={24} />
                 <span className="ml-2 text-sm text-white">GitHub</span>
               </a>
               <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
-                className="p-4 rounded-full bg-accent-violet/20 border border-white/20 hover:bg-accent-violet hover:text-white transition-colors flex items-center min-w-[44px] min-h-[44px]">
+                className="px-3.5 py-2.5 sm:p-4 rounded-full bg-accent-violet/20 border border-white/20 hover:bg-accent-violet hover:text-white transition-colors flex items-center min-w-[44px] min-h-[44px]">
                 <LinkedinIcon size={24} />
                 <span className="ml-2 text-sm text-white">LinkedIn</span>
               </a>
               <a href={"mailto:" + personalInfo.email} aria-label="Email"
-                className="p-4 rounded-full bg-accent-violet/20 border border-white/20 hover:bg-accent-violet hover:text-white transition-colors flex items-center min-w-[44px] min-h-[44px]">
+                className="px-3.5 py-2.5 sm:p-4 rounded-full bg-accent-violet/20 border border-white/20 hover:bg-accent-violet hover:text-white transition-colors flex items-center min-w-[44px] min-h-[44px]">
                 <Mail size={24} />
                 <span className="ml-2 text-sm text-white">Email</span>
               </a>

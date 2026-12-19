@@ -16,7 +16,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden bg-bg-primary px-4 py-12 sm:px-6 sm:py-20 lg:px-6 lg:py-24"
+      className="relative min-h-screen flex items-center overflow-hidden bg-bg-primary px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-20 lg:px-6 lg:py-24"
     >
       {/* Background glow effects */}
       <div className="absolute top-20 left-10 w-72 h-72 bg-accent-violet/20 rounded-full blur-[120px] pointer-events-none" />
@@ -94,7 +94,7 @@ const Hero = () => {
       </div>
 
       {/* Main content */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 items-center gap-16">
+      <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-16">
         {/* Text content */}
         <motion.div
           className="text-center lg:text-left"
@@ -102,7 +102,7 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
         >
-          <p className="text-accent-violet font-semibold tracking-[0.25em] uppercase mb-4 text-sm sm:text-base">
+          <p className="text-accent-violet font-semibold tracking-[0.2em] sm:tracking-[0.25em] uppercase mb-4 text-xs sm:text-base">
             {personalInfo.greeting}
           </p>
 
@@ -118,7 +118,7 @@ const Hero = () => {
           </motion.h1>
 
           {/* Professional title */}
-          <h2 className="text-2xl sm:text-3xl font-semibold bg-gradient-to-r from-accent-violet to-accent-blue bg-clip-text text-transparent mb-4">
+          <h2 className="text-xl sm:text-3xl font-semibold bg-gradient-to-r from-accent-violet to-accent-blue bg-clip-text text-transparent mb-4">
             {personalInfo.title}
           </h2>
 

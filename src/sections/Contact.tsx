@@ -93,8 +93,8 @@ const Contact = () => {
           Contact
         </h2>
         <div className="h-1 w-24 mx-auto bg-gradient-to-r from-violet-500 to-blue-500 opacity-75 rounded" />
-        <p className="text-center text-xl md:text-2xl font-medium text-[#6D28D9] mb-6">
-          <a href={`mailto:${email}`} className="text-[#6D28D9] hover:underline">
+        <p className="text-center text-lg sm:text-xl md:text-2xl font-medium text-[#6D28D9] mb-6">
+          <a href={`mailto:${email}`} className="text-[#6D28D9] hover:underline break-all">
             {email}
           </a>
         </p>
@@ -128,7 +128,7 @@ const Contact = () => {
                   <div className="p-3 rounded-xl bg-accent-violet/10">
                     <Mail size={24} className="text-accent-violet" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-sm text-[#1E1B4B]">Email</p>
                     <a
                       href={`mailto:${email}`}
@@ -149,13 +149,13 @@ const Contact = () => {
                 <div className="p-3 rounded-xl bg-accent-violet/10">
                   <span className="text-accent-violet">GitHub</span>
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="text-sm text-[#1E1B4B]">GitHub</p>
                   <a
                     href={personalInfo.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#6D28D9] hover:text-accent-violet transition"
+                    className="text-[#6D28D9] hover:text-accent-violet transition break-all"
                   >
                     {personalInfo.github}
                   </a>
@@ -171,13 +171,13 @@ const Contact = () => {
                 <div className="p-3 rounded-xl bg-accent-violet/10">
                   <span className="text-accent-violet">LinkedIn</span>
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="text-sm text-[#1E1B4B]">LinkedIn</p>
                   <a
                     href={personalInfo.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#6D28D9] hover:text-accent-violet transition"
+                    className="text-[#6D28D9] hover:text-accent-violet transition break-all"
                   >
                     {personalInfo.linkedin}
                   </a>
@@ -188,7 +188,7 @@ const Contact = () => {
 
           {/* Contact Form */}
           <motion.form
-            className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 flex flex-col gap-5"
+            className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-4 sm:p-6 md:p-8 flex flex-col gap-5"
             onSubmit={handleSubmit}
           >
             <h3 className="text-2xl font-semibold text-foreground mb-2">Send a Message</h3>
@@ -253,7 +253,7 @@ const Contact = () => {
             <button
   type="submit"
   disabled={loading}
-  className="flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-500 to-blue-500 px-6 py-3 text-white hover:from-violet-600 hover:to-blue-600 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-300 transform transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-violet-300"
+  className="w-full sm:w-auto min-h-[44px] cursor-pointer flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-500 to-blue-500 px-6 py-3 text-white hover:from-violet-600 hover:to-blue-600 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-300 transform transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-violet-300"
 >
   {loading ? (
     <div className="flex items-center gap-2">

@@ -100,7 +100,7 @@ const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent-blue transition-colors z-10"
+              className="inline-flex items-center gap-2 py-2 px-3 min-h-[44px] text-sm font-medium text-foreground hover:text-accent-blue transition-colors z-10"
             >
               Live Demo
               <ExternalLink size={16} />
@@ -187,7 +187,7 @@ const Projects = () => {
       <AnimatePresence>
         {selectedProject && (
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/80 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-10 bg-black/80 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -225,13 +225,13 @@ const Projects = () => {
                   type="button"
                   aria-label="Close project details"
                   onClick={() => setSelectedProject(null)}
-                  className="absolute top-4 right-4 p-3 rounded-full bg-gray-900 border border-violet-500 text-white hover:bg-red-600 hover:border-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors z-20"
+                  className="absolute top-3 right-3 sm:top-4 sm:right-4 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-gray-900 border border-violet-500 text-white hover:bg-red-600 hover:border-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors z-20"
                 >
                   <X size={20} />
                 </button>
 
                 {/* Navigation Buttons */}
-                <div className="absolute top-4 left-4 flex gap-2 z-20">
+                <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex gap-2 z-20">
                   <button
                     type="button"
                     aria-label="Previous project"
@@ -241,7 +241,7 @@ const Projects = () => {
                       const prev = projects[(currentIdx - 1 + projects.length) % projects.length];
                       setSelectedProject(prev);
                     }}
-                    className="p-2 rounded-full bg-accent-violet/80 hover:bg-accent-violet/90 border border-violet-300 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-accent-violet/80 hover:bg-accent-violet/90 border border-violet-300 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     <ArrowLeft size={18} />
                   </button>
@@ -254,22 +254,22 @@ const Projects = () => {
                       const next = projects[(currentIdx + 1) % projects.length];
                       setSelectedProject(next);
                     }}
-                    className="p-2 rounded-full bg-accent-violet/80 hover:bg-accent-violet/90 border border-violet-300 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-accent-violet/80 hover:bg-accent-violet/90 border border-violet-300 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     <ArrowRight size={18} />
                   </button>
                 </div>
 
                 {selectedProject.achievement && (
-                  <div className="absolute bottom-4 left-4 sm:left-6 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-violet text-white text-xs font-semibold shadow-lg">
-                    <Award size={15} />
-                    {selectedProject.achievement}
+                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-6 sm:right-auto max-w-[calc(100%-1.5rem)] w-fit flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent-violet text-white text-xs font-semibold shadow-lg">
+                    <Award size={15} className="shrink-0" />
+                    <span className="truncate">{selectedProject.achievement}</span>
                   </div>
                 )}
               </div>
 
               {/* Scrollable Content */}
-              <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+              <div className="p-4 sm:p-8 overflow-y-auto space-y-5 sm:space-y-6">
                 <div>
                   <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2">
                     {selectedProject.title}
@@ -291,8 +291,8 @@ const Projects = () => {
                           key={idx}
                           className="bg-black/40 backdrop-blur-sm border border-violet-300/30 rounded-xl p-4 hover:bg-black/50 transition-colors"
                         >
-                          <div className="flex items-center gap-2">
-                            <CheckCircle2 size={16} className="text-violet-300 shrink-0" />
+                          <div className="flex items-start gap-2">
+                            <CheckCircle2 size={16} className="text-violet-300 shrink-0 mt-1" />
                             <p className="font-bold text-white">{feature}</p>
                           </div>
                         </li>
@@ -332,13 +332,13 @@ const Projects = () => {
                 </div>
 
                 {/* Action Links */}
-                <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/10">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-4 border-t border-white/10">
                   {selectedProject.github && selectedProject.github !== '#' && (
                     <a
                       href={selectedProject.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-semibold transition-colors"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-semibold transition-colors"
                     >
                       <GithubIcon size={17} />
                       View on GitHub
@@ -350,7 +350,7 @@ const Projects = () => {
                       href={selectedProject.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent-violet hover:bg-accent-blue text-white text-sm font-semibold transition-colors shadow-lg shadow-violet-500/20"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-accent-violet hover:bg-accent-blue text-white text-sm font-semibold transition-colors shadow-lg shadow-violet-500/20"
                     >
                       <ExternalLink size={17} />
                       Open Live Demo
@@ -360,7 +360,7 @@ const Projects = () => {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(null)}
-                    className="ml-auto px-5 py-2.5 rounded-xl border border-white/15 hover:bg-white/5 text-white hover:text-white text-sm font-medium transition-colors"
+                    className="sm:ml-auto px-5 py-2.5 min-h-[44px] rounded-xl border border-white/15 hover:bg-white/5 text-white hover:text-white text-sm font-medium transition-colors"
                   >
                     Close
                   </button>

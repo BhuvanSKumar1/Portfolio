@@ -108,7 +108,7 @@ const Skills: React.FC = () => {
         />
         {/* Top six cards */}
         <motion.div
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid gap-4 sm:gap-6 grid-cols-2 lg:grid-cols-3"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
@@ -126,19 +126,19 @@ const Skills: React.FC = () => {
             return (
               <motion.div
                 key={idx}
-                className="bg-purple-900/30 backdrop-blur-md rounded-xl p-4 sm:p-6 flex flex-col items-center text-center border border-white/20 shadow-lg group hover:ring-2 hover:ring-accent-violet/40 transition-all duration-300 min-h-[180px]"
+                className="bg-purple-900/30 backdrop-blur-md rounded-xl p-4 sm:p-6 flex flex-col items-center justify-center text-center border border-white/20 shadow-lg group hover:ring-2 hover:ring-accent-violet/40 transition-all duration-300 min-h-[140px] sm:min-h-[180px]"
                 whileHover={hoverEffect}
                 whileTap={{ scale: 0.95 }}
                 variants={fadeUp}
               >
                 <IconComponent />
-                <h3 className="text-xl font-medium text-white">{skill.name}</h3>
+                <h3 className="text-base sm:text-xl font-medium text-white">{skill.name}</h3>
               </motion.div>
             );
           })}
         </motion.div>
         {/* Bottom two cards centered */}
-        <div className="grid gap-6 sm:grid-cols-2 max-w-md mx-auto mt-6">
+        <div className="grid gap-4 sm:gap-6 grid-cols-2 max-w-md lg:max-w-2xl mx-auto mt-4 sm:mt-6">
           {lastTwo.map((skill, idx) => {
             const IconComponent = skill.icon;
             const hoverEffect = reduced
@@ -151,13 +151,13 @@ const Skills: React.FC = () => {
             return (
               <motion.div
                 key={idx + 6}
-                className="bg-purple-900/30 backdrop-blur-md rounded-xl p-4 sm:p-6 flex flex-col items-center text-center border border-white/20 shadow-lg group hover:ring-2 hover:ring-accent-violet/40 transition-all duration-300 min-h-[180px]"
+                className="bg-purple-900/30 backdrop-blur-md rounded-xl p-4 sm:p-6 flex flex-col items-center justify-center text-center border border-white/20 shadow-lg group hover:ring-2 hover:ring-accent-violet/40 transition-all duration-300 min-h-[140px] sm:min-h-[180px]"
                 whileHover={hoverEffect}
                 whileTap={{ scale: 0.95 }}
                 variants={fadeUp}
               >
                 <IconComponent />
-                <h3 className="text-xl font-medium text-white">{skill.name}</h3>
+                <h3 className="text-base sm:text-xl font-medium text-white">{skill.name}</h3>
               </motion.div>
             );
           })}

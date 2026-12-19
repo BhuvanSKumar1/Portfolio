@@ -42,7 +42,7 @@ const About = () => {
 
         {/* Intro paragraph */}
         <motion.p
-          className="max-w-3xl mx-auto text-lg text-gray-200 leading-relaxed text-center mb-10"
+          className="max-w-3xl mx-auto text-base sm:text-lg text-gray-200 leading-relaxed text-center mb-10"
           variants={fadeUp}
         >
           I am Bhuvan S Kumar, a Computer Science student at Shri Madhwa Vadiraja Institute of Technology & Management (SMVITM). I am passionate about software engineering, full‑stack development, problem‑solving and building practical applications.
@@ -52,7 +52,7 @@ const About = () => {
 
         {/* Highlight cards */}
         <motion.div
-          className="grid gap-x-6 gap-y-8 grid-cols-1 sm:grid-cols-3 max-w-5xl mx-auto"
+          className="grid gap-x-6 gap-y-6 sm:gap-y-8 grid-cols-1 md:grid-cols-3 max-w-5xl mx-auto"
           variants={containerStagger}
           initial="hidden"
           whileInView="visible"
@@ -73,10 +73,10 @@ const About = () => {
           ))}
 
           {/* Education & CGPA cards */}
-          <div className="flex flex-col lg:flex-row justify-center items-center gap-6 mb-8 w-full max-w-[680px] mx-auto col-span-3">
+          <div className="flex flex-col md:flex-row justify-center items-stretch md:items-center gap-6 mb-8 w-full max-w-[680px] mx-auto md:col-span-3">
             {/* Education card */}
             <motion.div
-              className="bg-purple-900/30 backdrop-blur-md rounded-xl py-7 px-6 flex flex-col items-center text-center border border-white/20 shadow-lg flex-shrink-0 w-full lg:w-[320px] h-[220px]"
+              className="bg-purple-900/30 backdrop-blur-md rounded-xl py-6 px-5 sm:py-7 sm:px-6 flex flex-col items-center justify-center text-center border border-white/20 shadow-lg flex-shrink-0 w-full md:w-[320px] min-h-[200px] h-auto"
               variants={fadeUp}
               whileHover={shouldReduce ? undefined : { y: -4, borderColor: 'rgba(139,92,246,0.6)', boxShadow: '0 4px 12px rgba(139,92,246,0.3)' }}
               transition={{ type: 'spring', stiffness: 300, duration: 0.2 }}
@@ -89,7 +89,7 @@ const About = () => {
             </motion.div>
             {/* CGPA card */}
             <motion.div
-              className="bg-purple-900/30 backdrop-blur-md rounded-xl py-7 px-6 flex flex-col items-center text-center border border-white/20 shadow-lg flex-shrink-0 w-full lg:w-[320px] h-[220px]"
+              className="bg-purple-900/30 backdrop-blur-md rounded-xl py-6 px-5 sm:py-7 sm:px-6 flex flex-col items-center justify-center text-center border border-white/20 shadow-lg flex-shrink-0 w-full md:w-[320px] min-h-[200px] h-auto"
               variants={fadeUp}
               whileHover={shouldReduce ? undefined : { y: -4, borderColor: 'rgba(139,92,246,0.6)', boxShadow: '0 4px 12px rgba(139,92,246,0.3)' }}
               transition={{ type: 'spring', stiffness: 300, duration: 0.2 }}
